@@ -340,7 +340,10 @@ Seluruh rilis ditandai **preview**: sesuatu bisa berubah antarversi.
 
 ## Video skenario
 
-Video menjalankan aplikasinya langsung, dengan narasi, dan seluruh datanya karangan. **S0**
+Baru mengenal SIMRS? Mulai dari **[SIMRS dalam 3 menit](https://youtu.be/m2v28btZ4gw)**: seluruh unit
+rumah sakit, SATUSEHAT, akuntansi, persediaan, remunerasi, penggajian, dan aset tetap dalam satu video pendek.
+
+Video skenario di bawah menjalankan aplikasinya langsung, dengan narasi, dan seluruh datanya karangan. **S0**
 memperlihatkan paket yang baru dipasang sampai siap dipakai. **S1** sampai **S5** pelayanan
 pasien, dari rawat jalan sampai rawat inap, operasi, pulang atas permintaan sendiri, dan
 persalinan.
