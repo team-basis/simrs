@@ -61,7 +61,8 @@ dokternya tenaga kesehatan uji milik Kemenkes atau karangan. Gambar diambil pada
 Sembilan layar yang tampilannya berubah sejak 16 November difoto ulang dari versi 2026.11.21: peringatan alergi,
 stok, utang usaha, jurnal umum, aset tetap, penyusutan, neraca, laba rugi, dan PPN keluaran. Menu samping pada
 gambar lain, terutama bidang remunerasi dan pajak, masih memakai pengelompokan lama yang sejak 20 November dipecah
-menjadi bagian Administrasi dan Keuangan.
+menjadi bagian Administrasi dan Keuangan. Sejak 23 November kotak cari di bilah atas menjadi tombol di samping lonceng
+dan layar masuk ditata ulang; gambar belum difoto ulang untuk itu.
 
 ### Medis
 
@@ -179,7 +180,7 @@ Dua hal berlaku untuk semuanya:
 
 Kolom *Keadaan* menjawab satu pertanyaan: **seberapa jauh integrasinya sudah dibuktikan.**
 
-| Integrasi | Fungsinya | Keadaan (21 Nov 2026) |
+| Integrasi | Fungsinya | Keadaan (30 Nov 2026) |
 |---|---|---|
 | **SATUSEHAT** (HL7 FHIR R4) | Data master dan data klinis tiap kunjungan, resume medis, tagihan. Di loket pendaftaran, NIK pasien dicek ke MPI SATUSEHAT dan didaftarkan di sana bila belum ada. Di lembar kerja ada juga tombol **SATUSEHAT Rekam Medis (SSRME)**: minta persetujuan pasien, akses darurat IGD, dan pembukaan rekam medis nasional oleh dokter penanggung jawab | **Terbukti di sandbox Kemenkes.** Produksi menunggu registrasi sistem rekam medis ke Kemenkes dan kredensial produksi |
 | **SATUSEHAT Webhook** | Menerima jawaban penjamin (eligibilitas, persetujuan, hasil klaim) | Penerima dan pembuka pesan terenkripsi (HPKE) ada, diuji dengan vektor RFC 9180. **Kiriman sungguhan dari Kemenkes belum pernah terlihat** |
@@ -230,15 +231,15 @@ terpenuhi**.
 
 ## Bagaimana kami membuktikannya
 
-Angka di bawah diukur pada **21 November 2026** dan akan basi. Tanggalnya sengaja ditulis. Tangkapan dasbor Kemenkes
+Angka di bawah diukur pada **30 November 2026** dan akan basi. Tanggalnya sengaja ditulis. Tangkapan dasbor Kemenkes
 di bawahnya bertanggal sendiri.
 
 | Yang diukur | Hasil | Cara |
 |---|---|---|
-| Langkah interoperabilitas SATUSEHAT yang jadi tugas sistem rumah sakit | **499 dari 526** terbukti diterima gerbang sandbox. 27 belum | Daftar langkah resmi Kemenkes per modul (34 modul), diadu mesin dengan bukti dari gerbang. 61 langkah lain dikerjakan pihak lain |
-| Jenis pesan yang pernah diterima gerbang | 121 | Berkas bukti ditulis mesin dari antrean sesudah rantai dijalankan |
+| Langkah interoperabilitas SATUSEHAT yang jadi tugas sistem rumah sakit | **509 dari 526** terbukti diterima gerbang sandbox. 17 belum | Daftar langkah resmi Kemenkes per modul (34 modul), diadu mesin dengan bukti dari gerbang. 61 langkah lain dikerjakan pihak lain |
+| Jenis pesan yang pernah diterima gerbang | 123 | Berkas bukti ditulis mesin dari antrean sesudah rantai dijalankan |
 | Jenis resource di dasbor Monitoring Integrasi SATUSEHAT (sandbox) | **19 dari 19** terisi, rentang 27 Sep sampai 27 Okt 2026, diperbarui 27 Okt 2026 pukul 00.01 WIB | Tangkapan dasbor milik Kemenkes di sisi mereka, dibaca sesudah seluruh skenario dan tur dijalankan. Gambarnya di bawah |
-| Tur otomatis | **462 tes** di 41 berkas | Peramban sungguhan yang menekan tombol seperti petugas: tes yang hijau berarti tombolnya benar-benar bekerja |
+| Tur otomatis | **489 tes** di 45 berkas, 32 di antaranya pemotret layar yang hanya dijalankan bila diminta | Peramban sungguhan yang menekan tombol seperti petugas: tes yang hijau berarti tombolnya benar-benar bekerja |
 
 <img src="gambar/monitoring-satusehat-sandbox.png" alt="Dasbor Monitoring Integrasi SATUSEHAT di sandbox: seluruh 19 jenis resource terisi" width="860">
 
@@ -308,8 +309,9 @@ Panduan lengkapnya, termasuk pemecahan masalah: **[docs/PANDUAN.md](docs/PANDUAN
   boleh lewat jaringan tanpa enkripsi. Di komputer yang sama, `localhost` tidak butuh sertifikat.
 - **Zona waktu** bawaannya WIB. Bila komputer Anda berzona lain, aplikasi berhenti dengan
   pesan yang jelas. Ubah `TimeZone` di `setelan.json` (`Asia/Makassar` untuk WITA, `Asia/Jayapura` untuk WIT).
-- **Memperbarui**: bongkar zip baru ke folder baru, salin `setelan.json`, jalankan. Basis data
-  dimutakhirkan otomatis dan **tidak bisa diturunkan**, jadi buat cadangan lebih dulu.
+- **Memperbarui**: bongkar zip baru ke folder baru, salin `setelan.json`, jalankan. Selama masa
+  pratinjau, **tiap versi dimulai dari basis data kosong**: arahkan `ConnectionStrings` ke basis
+  data baru, karena data pratinjau sebelumnya tidak dibawa.
 - **Yang sudah dicoba**: aplikasinya berjalan di Windows 11 (tempat ia dikembangkan) dan di
   Linux. Langkah Ubuntu 24.04 di atas sudah dijalankan dari distro bersih sampai data contoh
   tertanam. Perintah `winget` baru diperiksa terhadap katalognya. macOS **belum diuji**.

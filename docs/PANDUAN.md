@@ -172,11 +172,14 @@ Ketentuan lengkapnya ada di `LISENSI.txt`.
 
 1. Bongkar zip baru ke **folder baru** (jangan menimpa yang lama).
 2. Salin `setelan.json` dari folder lama ke folder baru.
-3. Jalankan. **Basis data diperbarui otomatis**, dan konsol mencatat peringatan bahwa skemanya
-   dimutakhirkan.
+3. **Selama masa pratinjau, mulai dari basis data kosong**: ganti nama basis data di
+   `ConnectionStrings` (mis. `simrs_preview2`), atau hapus basis data lama. Data pratinjau
+   sebelumnya tidak dibawa, dan aplikasi menolak menyala di atas basis data pratinjau lama.
+4. Jalankan. Basis data baru dibuat otomatis.
 
-Bila datanya berharga, buat cadangan lebih dulu (`pg_dump`). Aplikasi **tidak menurunkan
-skema**: setelah basis data dimutakhirkan, versi yang lebih lama menolak menyala di atasnya.
+Sesudah rilis produksi pertama, basis data diperbarui otomatis dan datanya dibawa. Aplikasi
+**tidak menurunkan skema**: setelah basis data dimutakhirkan, versi yang lebih lama menolak
+menyala di atasnya.
 
 ## Bila ada masalah
 
@@ -186,6 +189,7 @@ skema**: setelah basis data dimutakhirkan, versi yang lebih lama menolak menyala
 | `PostgreSQL di … tidak bisa dihubungi` | PostgreSQL belum berjalan, atau alamat, port, pengguna, atau sandi di `ConnectionStrings` keliru |
 | `PostgreSQL menolak pengguna …` | Nama pengguna atau sandi PostgreSQL keliru |
 | `… tidak berwenang membuatnya` | Pengguna PostgreSQL tidak boleh membuat basis data. Pesannya memuat perintah `CREATE DATABASE` yang bisa dijalankan administrator PostgreSQL |
+| `Basis data … dibuat versi aplikasi lain yang riwayat skemanya tidak bersambung` | Basis data itu dari pratinjau sebelumnya. Arahkan `ConnectionStrings` ke basis data baru, atau hapus yang lama |
 | `Basis data … sudah dimutakhirkan oleh versi aplikasi yang lebih baru` | Anda menjalankan versi lama di atas basis data versi baru. Pakai versi yang sama atau lebih baru, atau arahkan ke basis data lain |
 | `Zona waktu sistem operasi … berbeda` | Ubah `TimeZone` di `setelan.json` (lihat di atas) |
 | Tidak bisa masuk, konsol menyebut `Akun administrator awal belum dikonfigurasi` | `InitialAdmin` → `Password` di `setelan.json` masih kosong. Isi, lalu jalankan ulang. Akun hanya dibuat bila belum ada satu pengguna pun |
