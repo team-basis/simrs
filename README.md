@@ -179,9 +179,7 @@ Aplikasinya sendiri tidak memasang apa pun ke sistem Anda. Ia hanya folder yang 
 
 **1. Pasang prasyaratnya** (lewati bila sudah ada)
 
-<table>
-<tr><th>Windows 10/11 (PowerShell)</th><th>Ubuntu 24.04 (juga di WSL)</th></tr>
-<tr><td>
+Windows 10/11 (PowerShell):
 
 ```powershell
 winget install -e --id Microsoft.DotNet.AspNetCore.10
@@ -190,7 +188,7 @@ winget install -e -i --id PostgreSQL.PostgreSQL.17
 
 Catat sandi pengguna `postgres` yang Anda tetapkan. Buka ulang terminal sesudahnya.
 
-</td><td>
+Ubuntu 24.04 (juga di WSL):
 
 ```bash
 sudo apt update
@@ -200,9 +198,6 @@ sudo -u postgres psql -c \
 ```
 
 Distribusi lain: pasang dua komponen itu menurut petunjuknya.
-
-</td></tr>
-</table>
 
 **2. Unduh paketnya** dari halaman [Releases](https://github.com/team-basis/simrs/releases)
 dan bongkar ke folder biasa. Satu zip yang sama dipakai di Windows dan Linux.
