@@ -350,7 +350,7 @@ memperlihatkan paket yang baru dipasang sampai siap dipakai. **S1** sampai **S5*
 pasien, dari rawat jalan sampai rawat inap, operasi, pulang atas permintaan sendiri, dan
 persalinan.
 **AK1** dan **AK2** memperlihatkan jurnal akuntansi yang lahir dari kegiatan rumah sakit,
-beserta pekerjaan bagian akuntansinya.
+beserta pekerjaan bagian akuntansinya. **SATUSEHAT** memperlihatkan pengiriman ke SATUSEHAT yang menyala.
 
 | Video | Isinya | Tonton |
 |---|---|---|
@@ -362,12 +362,16 @@ beserta pekerjaan bagian akuntansinya.
 | **S5** | Kehamilan, persalinan, bayi baru lahir, dan nifas: pemeriksaan kehamilan, persalinan di kamar bersalin, bayi berberkas sendiri dan dirawat gabung, perawatan esensial dan skrining hipotiroid, masa nifas, ibu dan bayi pulang bersama | [Tonton](https://youtu.be/Uke72E-u7UY), 27 menit |
 | **AK1** | Akuntansi: jurnal yang lahir dari kegiatan rumah sakit, dari obat diterima sampai klaim BPJS dibayar, dibuka dengan neraca, laba rugi, dan stok awal bulan | [Tonton](https://youtu.be/O_5LYMKMhAQ), 15 menit |
 | **AK2** | Akuntansi: utang pemasok, aset tetap, gaji, jasa dokter, dan penyusutan, ditutup dengan neraca dan laba rugi dua periode serta kartu stok | [Tonton](https://youtu.be/8NDDQrqOtHM), 11 menit |
+| **SATUSEHAT** | Uji coba integrasi di sandbox Kemenkes: satu kunjungan antenatal di poli kebidanan, dijalankan enam peran, mengisi ke-19 jenis resource pada Ringkasan Transaksi FHIR, termasuk ImagingStudy lewat DICOM Router. Jawaban `HTTP 201` diperlihatkan dari layar aplikasinya sendiri, dan seluruh resource kunjungan dibaca kembali dari SATUSEHAT dan cocok | [Tonton](https://youtu.be/sox_sE-upc4), 20 menit |
 
 S0 sampai S5 direkam pada 15 dan 16 November 2026, dan AK1 dan AK2 pada 3 November 2026. Tampilan sesudahnya
 masih berubah (formulir dengan kolom keterangan di kanan, spanduk penahanan alergi di puncak dialog resep, menu
 keuangan yang dipecah), jadi beberapa layar di video tampak berbeda dari rilis ini.
 
-Video **tidak membuktikan pengiriman ke Kemenkes**. Integrasi dimatikan pada rekamannya.
+S0 sampai S5, AK1, dan AK2 **tidak membuktikan pengiriman ke Kemenkes**: integrasi dimatikan pada rekamannya.
+Pengirimannya dibuktikan video **SATUSEHAT**, direkam 1 Desember 2026 dengan pengiriman menyala ke sandbox
+Kemenkes: 85 pesan terkirim, tidak satu pun gagal. Video itu rekaman uji coba, bukan pernyataan sertifikasi atau
+registrasi dari Kemenkes.
 
 ## Memberi masukan
 
