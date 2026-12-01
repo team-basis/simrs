@@ -18,7 +18,7 @@ Dibangun untuk RS umum kelas C di Indonesia, dengan SATUSEHAT dan BPJS tersambun
 [Beri masukan](#memberi-masukan) ·
 [Lisensi](#lisensi-dan-pihak-ketiga)
 
-<img src="gambar/pemeriksaan-alergi.png" alt="Lembar kerja dokter: peresepan amoksisilin ditahan karena pasien alergi" width="860">
+<img src="gambar/lembar-kerja-dokter.png" alt="Lembar kerja dokter: identitas, tanda vital, alergi, dan episode kehamilan pasien dalam satu layar" width="860">
 
 </div>
 
@@ -56,98 +56,14 @@ ke SATUSEHAT).
 
 ## Tangkapan layar
 
-Semua data pada gambar adalah karangan. Pasien dan nomor rekam medisnya dibuat acak, dan
-dokternya tenaga kesehatan uji milik Kemenkes atau karangan. Gambar diambil pada 16 sampai 21 November 2026.
-Sembilan layar yang tampilannya berubah sejak 16 November difoto ulang dari versi 2026.11.21: peringatan alergi,
-stok, utang usaha, jurnal umum, aset tetap, penyusutan, neraca, laba rugi, dan PPN keluaran. Menu samping pada
-gambar lain, terutama bidang remunerasi dan pajak, masih memakai pengelompokan lama yang sejak 20 November dipecah
-menjadi bagian Administrasi dan Keuangan. Sejak 23 November kotak cari di bilah atas menjadi tombol di samping lonceng
-dan layar masuk ditata ulang; gambar belum difoto ulang untuk itu.
-
-### Medis
+Gambar di halaman ini berasal dari satu uji coba pada **1 Desember 2026**: satu kunjungan pemeriksaan
+kehamilan, dari pendaftaran sampai kasir dan pengiriman ke SATUSEHAT. Pasiennya karangan, dan nama tenaga
+kesehatan uji disamarkan. Layar lainnya, termasuk akuntansi, dapat ditonton di [video](#video-skenario).
 
 <table>
 <tr>
-<td width="50%"><img src="gambar/laboratorium-nilai-kritis.png" alt="Laboratorium: hasil dengan nilai kritis belum dilaporkan"><br><sub><b>Nilai kritis.</b> Hasil kritis yang belum dilaporkan ke dokter peminta tetap menyala sampai dicatat.</sub></td>
-<td width="50%"><img src="gambar/igd-papan-triase.png" alt="Papan IGD"><br><sub><b>Papan IGD.</b> Antrean menurut kegawatan, peringatan lewat target tanggap, dan pasien yang identitasnya belum lengkap.</sub></td>
-</tr>
-<tr>
-<td><img src="gambar/kamar-operasi.png" alt="Kamar operasi"><br><sub><b>Kamar operasi.</b> Asesmen pra-anestesi, pemulihan pasca-anestesi, dan waktu operasi.</sub></td>
-<td><img src="gambar/resume-medis.png" alt="Resume medis rawat inap"><br><sub><b>Resume medis.</b> Diagnosis akhir, riwayat tempat tidur, dan obat pulang dibaca langsung dari rekam medisnya.</sub></td>
-</tr>
-</table>
-
-### Logistik
-
-<table>
-<tr>
-<td width="50%"><img src="gambar/stok-persediaan.png" alt="Stok persediaan per batch"><br><sub><b>Stok per batch.</b> Nilai persediaan seluruh titik simpan dicocokkan dengan buku besar.</sub></td>
-<td width="50%"><img src="gambar/kartu-stok.png" alt="Kartu stok satu batch"><br><sub><b>Kartu stok.</b> Tiap gerakan barang tercatat dengan dokumen, petugas, dan saldo berjalan.</sub></td>
-</tr>
-<tr>
-<td><img src="gambar/pesanan-pembelian.png" alt="Pesanan pembelian dengan persetujuan berjenjang"><br><sub><b>Pesanan pembelian.</b> Persetujuan berjenjang sebelum pesanan dikirim ke pemasok.</sub></td>
-<td><img src="gambar/pengadaan-utang-usaha.png" alt="Utang usaha"><br><sub><b>Utang usaha.</b> Umur utang per pemasok, dicocokkan dengan buku besar.</sub></td>
-</tr>
-</table>
-
-### Kasir dan akuntansi
-
-<table>
-<tr>
-<td width="50%"><img src="gambar/kasir.png" alt="Kasir"><br><sub><b>Kasir.</b> Tagihan per pasien dan rekap setoran laci.</sub></td>
-<td width="50%"><img src="gambar/jurnal-umum.png" alt="Jurnal umum"><br><sub><b>Jurnal otomatis.</b> Pembelian, penerimaan, distribusi, dan tagihan menjadi jurnal tanpa diketik ulang.</sub></td>
-</tr>
-<tr>
-<td><img src="gambar/laba-rugi-per-lini.png" alt="Laba rugi per lini layanan"><br><sub><b>Laba rugi per lini layanan.</b> Rawat jalan, rawat inap, dan gawat darurat dibaca terpisah.</sub></td>
-<td><img src="gambar/neraca.png" alt="Neraca"><br><sub><b>Neraca.</b> Aset, kewajiban, dan ekuitas, beserta pemeriksaan keseimbangannya.</sub></td>
-</tr>
-</table>
-
-### Aset tetap
-
-<table>
-<tr>
-<td width="50%"><img src="gambar/aset-tetap.png" alt="Aset tetap dan penyusutan"><br><sub><b>Aset tetap.</b> Nilai buku per golongan, diadu dengan buku besar dan selisihnya diperingatkan.</sub></td>
-<td width="50%"><img src="gambar/penyusutan-aset.png" alt="Penyusutan aset tetap"><br><sub><b>Penyusutan.</b> Garis lurus per bulan, dijurnal berurutan sampai bulan yang dipilih.</sub></td>
-</tr>
-</table>
-
-### Remunerasi dan pajak
-
-<table>
-<tr>
-<td width="50%"><img src="gambar/kebijakan-jasa-pelayanan.png" alt="Kebijakan jasa pelayanan"><br><sub><b>Kebijakan jasa pelayanan.</b> Bobot peran per layanan dan porsi jasa BPJS per lini. Angkanya contoh, dan layar sendiri mengingatkan bahwa ia wajib ditetapkan SK direksi.</sub></td>
-<td width="50%"><img src="gambar/jasa-pelayanan-dokter.png" alt="Jasa pelayanan dokter"><br><sub><b>Jasa pelayanan dokter.</b> Dicatat saat tagihan terbit (BPJS: saat klaim dibayar), dibayarkan dari sini.</sub></td>
-</tr>
-<tr>
-<td><img src="gambar/daftar-gaji.png" alt="Daftar gaji"><br><sub><b>Gaji.</b> Penghasilan bruto, potongan, PPh 21, iuran BPJS, dan slip tiap pegawai.</sub></td>
-<td><img src="gambar/pph21-masa.png" alt="PPh 21 masa"><br><sub><b>PPh 21 masa.</b> Dicocokkan dengan buku besar, beserta bukti potong untuk diunggah ke Coretax.</sub></td>
-</tr>
-<tr>
-<td><img src="gambar/ppn-keluaran.png" alt="PPN keluaran per kode pajak"><br><sub><b>PPN keluaran.</b> Per kode pajak, dari tagihan pasien dan penjualan bebas.</sub></td>
-<td></td>
-</tr>
-</table>
-
-### Antrean SATUSEHAT
-
-<table>
-<tr>
-<td width="50%"><img src="gambar/pemantauan-integrasi.png" alt="Pemantauan integrasi"><br><sub><b>Pemantauan integrasi.</b> Status, antrean, dan uji sambungan tiap layanan luar.</sub></td>
-<td width="50%"><img src="gambar/pengiriman-per-kunjungan.png" alt="Pengiriman SATUSEHAT per kunjungan"><br><sub><b>Pengiriman per kunjungan.</b> Data master yang belum terdaftar, resource yang menunggu, dan tindak lanjutnya.</sub></td>
-</tr>
-<tr>
-<td><img src="gambar/pesan-integrasi.png" alt="Pesan integrasi"><br><sub><b>Pesan integrasi.</b> Tiap pesan beserta percobaan kirim dan jawaban servernya.</sub></td>
-<td></td>
-</tr>
-</table>
-
-### Manajemen
-
-<table>
-<tr>
-<td width="50%"><img src="gambar/dasbor-direksi.png" alt="Dasbor direksi"><br><sub><b>Dasbor direksi.</b> Kegiatan hari ini dan hal yang perlu perhatian.</sub></td>
-<td width="50%"><img src="gambar/tema-gelap.png" alt="Dasbor direksi dalam tema gelap"><br><sub><b>Tema gelap.</b> Tersedia tema terang dan gelap.</sub></td>
+<td width="50%"><img src="gambar/asuhan-kehamilan.png" alt="Asuhan kehamilan: usia kehamilan, taksiran persalinan, dan sebaran kunjungan per trimester"><br><sub><b>Asuhan kehamilan.</b> Taksiran persalinan, faktor risiko, dan sebaran kunjungan per trimester.</sub></td>
+<td width="50%"><img src="gambar/kasir.png" alt="Kasir: tagihan pasien yang sudah lunas dan rekap setoran"><br><sub><b>Kasir.</b> Tagihan per pasien dan rekap setoran menurut cara bayar.</sub></td>
 </tr>
 </table>
 
@@ -238,13 +154,20 @@ di bawahnya bertanggal sendiri.
 |---|---|---|
 | Langkah interoperabilitas SATUSEHAT yang jadi tugas sistem rumah sakit | **509 dari 526** terbukti diterima gerbang sandbox. 17 belum | Daftar langkah resmi Kemenkes per modul (34 modul), diadu mesin dengan bukti dari gerbang. 61 langkah lain dikerjakan pihak lain |
 | Jenis pesan yang pernah diterima gerbang | 123 | Berkas bukti ditulis mesin dari antrean sesudah rantai dijalankan |
-| Jenis resource di dasbor Monitoring Integrasi SATUSEHAT (sandbox) | **19 dari 19** terisi, rentang 27 Sep sampai 27 Okt 2026, diperbarui 27 Okt 2026 pukul 00.01 WIB | Tangkapan dasbor milik Kemenkes di sisi mereka, dibaca sesudah seluruh skenario dan tur dijalankan. Gambarnya di bawah |
+| Jenis resource di dasbor Monitoring Integrasi SATUSEHAT (sandbox) | **19 dari 19** terisi oleh **satu kunjungan**, rentang 30 Nov sampai 1 Des 2026, diperbarui 1 Des 2026 pukul 08.48 WIB | Dasbor milik Kemenkes di sisi mereka. Pukul 00.14 WIB hari itu seluruh jenisnya masih kosong; sesudah satu kunjungan antenatal dijalankan di aplikasi, semuanya terisi |
 | Tur otomatis | **489 tes** di 45 berkas, 32 di antaranya pemotret layar yang hanya dijalankan bila diminta | Peramban sungguhan yang menekan tombol seperti petugas: tes yang hijau berarti tombolnya benar-benar bekerja |
 
-<img src="gambar/monitoring-satusehat-sandbox.png" alt="Dasbor Monitoring Integrasi SATUSEHAT di sandbox: seluruh 19 jenis resource terisi" width="860">
+**Di sisi SIMRS**, layar pengiriman per kunjungan menunjukkan apa yang sudah diterima dan apa yang masih
+perlu perhatian:
 
-<sub>Dasbor Monitoring Integrasi SATUSEHAT milik Kemenkes (lingkungan sandbox), tangkapan layar pengembang SIMRS.
-Angkanya menjumlah seluruh uji coba kami selama sebulan di sandbox, <b>bukan volume pasien</b>.</sub>
+<img src="gambar/pengiriman-satusehat.png" alt="Pengiriman SATUSEHAT satu kunjungan: 39 terkirim, tidak ada yang tertahan atau gagal" width="860">
+
+**Di sisi Kemenkes**, dasbor mereka sesudah kunjungan yang sama:
+
+<img src="gambar/dasbor-monitoring-satusehat.jpg" alt="Dasbor Monitoring Integrasi SATUSEHAT di sandbox: seluruh 19 jenis resource terisi" width="860">
+
+<sub>Dasbor Monitoring Integrasi SATUSEHAT milik Kemenkes (lingkungan sandbox), tangkapan layar pengembang SIMRS,
+1 Desember 2026. Angkanya berasal dari uji coba dengan pasien karangan, <b>bukan volume pasien</b>.</sub>
 
 Satu aturan kami: **tes hijau bukan bukti integrasi.** Yang dihitung adalah muatan yang
 benar-benar diterima gerbang, dibaca kembali dari salinannya di sana.
