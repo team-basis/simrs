@@ -69,7 +69,7 @@ kesehatan uji disamarkan. Layar lainnya, termasuk akuntansi, dapat ditonton di [
 
 ## Yang sudah didukung
 
-Lebih dari 200 layar, dikelompokkan dalam modul menurut bagian menunya. Menu hanya
+Lebih dari 300 layar, dikelompokkan dalam modul menurut bagian menunya. Menu hanya
 menampilkan layar yang boleh dibuka peran Anda.
 
 | Bagian | Yang bisa dikerjakan |
@@ -147,15 +147,15 @@ terpenuhi**.
 
 ## Bagaimana kami membuktikannya
 
-Angka di bawah diukur pada **30 November 2026** dan akan basi. Tanggalnya sengaja ditulis. Tangkapan dasbor Kemenkes
+Angka di bawah diukur pada **9 Desember 2026** dan akan basi. Tanggalnya sengaja ditulis. Tangkapan dasbor Kemenkes
 di bawahnya bertanggal sendiri.
 
 | Yang diukur | Hasil | Cara |
 |---|---|---|
-| Langkah interoperabilitas SATUSEHAT yang jadi tugas sistem rumah sakit | **509 dari 526** terbukti diterima gerbang sandbox. 17 belum | Daftar langkah resmi Kemenkes per modul (34 modul), diadu mesin dengan bukti dari gerbang. 61 langkah lain dikerjakan pihak lain |
-| Jenis pesan yang pernah diterima gerbang | 123 | Berkas bukti ditulis mesin dari antrean sesudah rantai dijalankan |
+| Langkah interoperabilitas SATUSEHAT yang jadi tugas sistem rumah sakit | **509 dari 527** terbukti diterima gerbang sandbox. 18 belum | Daftar langkah resmi Kemenkes per modul (34 modul), diadu mesin dengan bukti dari gerbang. 61 langkah lain dikerjakan pihak lain |
+| Jenis pesan yang pernah diterima gerbang | 126 | Berkas bukti ditulis mesin dari antrean sesudah rantai dijalankan |
 | Jenis resource di dasbor Monitoring Integrasi SATUSEHAT (sandbox) | **19 dari 19** terisi oleh **satu kunjungan**, rentang 30 Nov sampai 1 Des 2026, diperbarui 1 Des 2026 pukul 08.48 WIB | Dasbor milik Kemenkes di sisi mereka. Pukul 00.14 WIB hari itu seluruh jenisnya masih kosong; sesudah satu kunjungan antenatal dijalankan di aplikasi, semuanya terisi |
-| Tur otomatis | **489 tes** di 45 berkas, 32 di antaranya pemotret layar yang hanya dijalankan bila diminta | Peramban sungguhan yang menekan tombol seperti petugas: tes yang hijau berarti tombolnya benar-benar bekerja |
+| Tur otomatis | **527 tes** di 49 berkas, 32 di antaranya pemotret layar yang hanya dijalankan bila diminta | Peramban sungguhan yang menekan tombol seperti petugas: tes yang hijau berarti tombolnya benar-benar bekerja |
 
 **Di sisi SIMRS**, layar pengiriman per kunjungan menunjukkan apa yang sudah diterima dan apa yang masih
 perlu perhatian:
