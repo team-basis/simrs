@@ -272,19 +272,20 @@ beserta pekerjaan bagian akuntansinya. **SATUSEHAT** memperlihatkan pengiriman k
 
 | Video | Isinya | Tonton |
 |---|---|---|
-| **S0** | Dari paket yang baru diunduh sampai aplikasi siap dipakai | [Tonton](https://youtu.be/BYS6QCSyQqA), 17 menit |
-| **S1** | Rawat jalan poli umum dengan dua pasien: pendaftaran, pemeriksaan, penahanan alergi, laboratorium, radiologi, farmasi, kasir | [Tonton](https://youtu.be/0M_ninGQe1o), 32 menit |
-| **S2** | IGD: pasien tak dikenal ditangani tanpa menunggu identitas, obat dari troli, identitas dilengkapi pada berkas yang sama, tagihan lunas | [Tonton](https://youtu.be/OOXioglHRyI), 17 menit |
-| **S3** | IGD ke rawat inap ke operasi ke pulang, dengan obat pulang dari depo farmasi rawat inap dan resume medis | [Tonton](https://youtu.be/kI1hOyT5Dnw), 37 menit |
-| **S4** | Rawat inap, pasien pulang atas permintaan sendiri: siapa yang menyatakan tercatat, surat pernyataan tercetak, obat pulang diserahkan, tagihan lunas, pernyataannya masuk antrean SATUSEHAT | [Tonton](https://youtu.be/l-uxnqBVc6g), 17 menit |
-| **S5** | Kehamilan, persalinan, bayi baru lahir, dan nifas: pemeriksaan kehamilan, persalinan di kamar bersalin, bayi berberkas sendiri dan dirawat gabung, perawatan esensial dan skrining hipotiroid, masa nifas, ibu dan bayi pulang bersama | [Tonton](https://youtu.be/Uke72E-u7UY), 27 menit |
+| **S0** | Dari paket yang baru diunduh sampai aplikasi siap dipakai | [Tonton](https://youtu.be/wVcS1q4viYw), 8 menit |
+| **S1** | Rawat jalan poli umum dengan dua pasien: pendaftaran, pemeriksaan, penahanan alergi, laboratorium, radiologi, farmasi, kasir | [Tonton](https://youtu.be/_HOl75SaXoM), 18 menit |
+| **S2** | IGD: pasien tak dikenal ditangani tanpa menunggu identitas, obat dari troli, identitas dilengkapi pada berkas yang sama, tagihan lunas | [Tonton](https://youtu.be/eGOlacXyW50), 11 menit |
+| **S3** | IGD ke rawat inap ke operasi ke pulang, dengan obat pulang dari depo farmasi rawat inap dan resume medis | [Tonton](https://youtu.be/kr2MpQ9TsaI), 23 menit |
+| **S4** | Rawat inap, pasien pulang atas permintaan sendiri: siapa yang menyatakan tercatat, surat pernyataan tercetak, obat pulang diserahkan, tagihan lunas, pernyataannya masuk antrean SATUSEHAT | [Tonton](https://youtu.be/jaPZ4P2czdA), 10 menit |
+| **S5** | Kehamilan, persalinan, bayi baru lahir, dan nifas: pemeriksaan kehamilan, persalinan di kamar bersalin, bayi berberkas sendiri dan dirawat gabung, perawatan esensial dan skrining hipotiroid, masa nifas, ibu dan bayi pulang bersama | [Tonton](https://youtu.be/34-QVXeYf0E), 15 menit |
 | **AK1** | Akuntansi: jurnal yang lahir dari kegiatan rumah sakit, dari obat diterima sampai klaim BPJS dibayar, dibuka dengan neraca, laba rugi, dan stok awal bulan | [Tonton](https://youtu.be/O_5LYMKMhAQ), 15 menit |
 | **AK2** | Akuntansi: utang pemasok, aset tetap, gaji, jasa dokter, dan penyusutan, ditutup dengan neraca dan laba rugi dua periode serta kartu stok | [Tonton](https://youtu.be/8NDDQrqOtHM), 11 menit |
 | **SATUSEHAT** | Uji coba integrasi di sandbox Kemenkes: satu kunjungan antenatal di poli kebidanan, dijalankan enam peran, mengisi ke-19 jenis resource pada Ringkasan Transaksi FHIR, termasuk ImagingStudy lewat DICOM Router. Jawaban `HTTP 201` diperlihatkan dari layar aplikasinya sendiri, dan seluruh resource kunjungan dibaca kembali dari SATUSEHAT dan cocok | [Tonton](https://youtu.be/sox_sE-upc4), 20 menit |
 
-S0 sampai S5 direkam pada 15 dan 16 November 2026, dan AK1 dan AK2 pada 3 November 2026. Tampilan sesudahnya
-masih berubah (formulir dengan kolom keterangan di kanan, spanduk penahanan alergi di puncak dialog resep, menu
-keuangan yang dipecah), jadi beberapa layar di video tampak berbeda dari rilis ini.
+S0 sampai S5 direkam ulang pada 9 dan 10 Desember 2026 dari rilis ini, ditambah satu perbaikan sesudahnya (kolom
+uang pada tagihan dilebarkan). AK1 dan AK2 direkam pada 3 November 2026. Tampilan sesudahnya masih berubah
+(formulir dengan kolom keterangan di kanan, menu keuangan yang dipecah), jadi beberapa layar AK1 dan AK2 tampak
+berbeda dari rilis ini.
 
 S0 sampai S5, AK1, dan AK2 **tidak membuktikan pengiriman ke Kemenkes**: integrasi dimatikan pada rekamannya.
 Pengirimannya dibuktikan video **SATUSEHAT**, direkam 1 Desember 2026 dengan pengiriman menyala ke sandbox
