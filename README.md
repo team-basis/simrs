@@ -77,7 +77,7 @@ menampilkan layar yang boleh dibuka peran Anda.
 | **Pelayanan** | **Pendaftaran** (pasien baru, penggabungan berkas ganda, kontrol ulang, rencana rawat inap, SEP BPJS). **Antrean** poliklinik dan papan ruang tunggu. **IGD** (triase, pasien tak dikenal, keputusan dokter). **Rawat inap** (CPPT, papan tempat tidur, obat stok ruangan). **Kamar operasi**, **kamar bersalin**, asuhan kehamilan dan nifas. **Register** TB, HIV, dan penyakit lain. **Rujukan** masuk dan keluar. **Rekam medis**: SOAP, diagnosis ICD-10, alergi, resume medis, adendum, lampiran pindaian, persetujuan tindakan, koding, sertifikat kematian |
 | **Penunjang** | **Laboratorium** (spesimen, nilai rujukan per kelompok umur, nilai kritis, antarmuka alat). **Radiologi** (worklist DICOM). **Bank darah**. **Gizi** (asuhan gizi terstandar). **Rehabilitasi medik**. **Sterilisasi pusat** dan **binatu** |
 | **Farmasi dan logistik** | **Apotek**: kaji resep, racikan, alat kesehatan, penjualan bebas, stok dilacak per batch dan diambil menurut tanggal kedaluwarsa terdekat. **Pengadaan**: permintaan, pesanan, persetujuan berjenjang, utang usaha, retur. **Persediaan**: penerimaan, distribusi ke depo, stok opname, penelusuran batch |
-| **Administrasi** | **Kasir**: tagihan, titipan pasien, titipan penunjang. **Klaim dan piutang**: klaim penjamin, INA-CBG, pelunasan, umur piutang. **Kepegawaian**: berkas pegawai, skala gaji, daftar gaji, THR, PPh 21 beserta berkas untuk Coretax |
+| **Administrasi** | **Kasir**: tagihan, titipan pasien, titipan penunjang. **Klaim dan piutang**: klaim penjamin, koding iDRG dan INA-CBG, pelunasan, umur piutang. **Kepegawaian**: berkas pegawai, skala gaji, daftar gaji, THR, PPh 21 beserta berkas untuk Coretax |
 | **Keuangan** | **Kas dan bank**: bukti kas, rekening, transfer antar-rekening, rekonsiliasi bank, pinjaman bank. **Buku besar** menurut PSAK: jurnal otomatis dan manual, bagan akun dan aturan posting, cadangan kerugian piutang, aset tetap dan penyusutan, kunci buku. **Remunerasi**: kebijakan jasa pelayanan (bobot tiap peran per layanan, porsi jasa BPJS per lini) dan jasa pelayanan dokter, yang dicatat saat tagihan terbit (BPJS: saat klaim dibayar). **Pajak**: PPN keluaran dan masukan, SPT Masa PPN, PPh 21 masa, PPh 23 dan 4 ayat (2), rekonsiliasi fiskal, pajak tangguhan. **Laporan keuangan**: neraca saldo, neraca, laba rugi per lini layanan, arus kas, perubahan ekuitas, sasaran pendapatan |
 | **Manajemen dan mutu** | Dasbor direksi, indikator mutu, laporan SIRS (RL), insiden keselamatan pasien, pencegahan infeksi (PPI), kecelakaan kerja (K3RS) |
 | **Sistem** | Master data (tenaga kesehatan, jadwal praktik, layanan dan tarif, katalog obat dan barang, pemasok, penjamin, formulir asesmen, dan lainnya). Pengguna, peran dan izin, jejak audit, pemantauan integrasi, kesehatan cadangan, masa simpan arsip |
@@ -105,7 +105,7 @@ Kolom *Keadaan* menjawab satu pertanyaan: **seberapa jauh integrasinya sudah dib
 | **BPJS Antrean Online** | Nomor antrean dan waktu tiap tahap pelayanan | Sama dengan VClaim. Sisi masuk (Mobile JKN memanggil rumah sakit) **belum dibuat** |
 | **BPJS Aplicares** | Ketersediaan tempat tidur untuk Mobile JKN | Sama dengan VClaim |
 | **BPJS i-Care JKN** | Riwayat pelayanan peserta di layar dokter | Dibangun, alamat endpoint-nya belum terbukti |
-| **E-Klaim** (INA-CBG) | Kode CBG dan tarif paket dari aplikasi E-Klaim di jaringan rumah sakit | Diuji terhadap aplikasi **E-Klaim 5.10.9 sungguhan** yang terpasang di komputer pengembang, dengan setelan latihan Kemenkes (rumah sakit tiruan): grouping dan tautan kunjungan SATUSEHAT. **Belum di rumah sakit sungguhan.** Sistem ini tidak pernah menggrup sendiri |
+| **E-Klaim** (iDRG dan INA-CBG) | Data klaim dari kunjungan, koding iDRG lalu INA-CBG, grouping, top-up, Special CMG, final, dan lembar klaim, lewat aplikasi E-Klaim di jaringan rumah sakit | Diuji terhadap aplikasi **E-Klaim 5.10.9 sungguhan** yang terpasang di komputer pengembang, dengan setelan latihan Kemenkes (rumah sakit tiruan): ke-25 kriteria **DO Uji Coba iDRG** dijalankan berurutan (video **iDRG 1**), beserta tautan kunjungan SATUSEHAT. Tombol kirim klaim ke pusat data tidak pernah ditekan. **Belum di rumah sakit sungguhan.** Sistem ini tidak pernah menggrup sendiri |
 | **SISRUTE** | Rujukan antar-fasilitas | Diuji dengan simulator menurut dokumentasi resmi |
 | **SIRANAP** | Ketersediaan tempat tidur per kelas | Diuji dengan simulator. **Protokolnya belum diverifikasi ke API sungguhan** |
 | **Alat laboratorium** (HL7 v2) | Hasil alat masuk sebagai draf lembar hasil | Diuji dengan simulator alat |
@@ -269,6 +269,7 @@ pasien, dari rawat jalan sampai rawat inap, operasi, pulang atas permintaan send
 persalinan.
 **AK1** dan **AK2** memperlihatkan jurnal akuntansi yang lahir dari kegiatan rumah sakit,
 beserta pekerjaan bagian akuntansinya. **SATUSEHAT** memperlihatkan pengiriman ke SATUSEHAT yang menyala.
+**iDRG 1** dan **iDRG 2** memperlihatkan klaim BPJS dari SIMRS ke aplikasi E-Klaim sungguhan, menurut DO 25 Kriteria Uji Coba iDRG.
 
 | Video | Isinya | Tonton |
 |---|---|---|
@@ -281,6 +282,8 @@ beserta pekerjaan bagian akuntansinya. **SATUSEHAT** memperlihatkan pengiriman k
 | **AK1** | Akuntansi: jurnal yang lahir dari kegiatan rumah sakit, dari obat diterima sampai klaim BPJS disetujui dan dibayar, dibuka dengan neraca, laba rugi, dan stok awal bulan | [Tonton](https://youtu.be/3AnKe_rLuC0), 16 menit |
 | **AK2** | Akuntansi: utang pemasok, aset tetap, gaji, jasa dokter, dan penyusutan, ditutup dengan neraca dan laba rugi dua periode serta kartu stok | [Tonton](https://youtu.be/IafFxzJEcSY), 11 menit |
 | **SATUSEHAT** | Uji coba integrasi di sandbox Kemenkes: satu kunjungan antenatal di poli kebidanan, dijalankan enam peran, mengisi ke-19 jenis resource pada Ringkasan Transaksi FHIR, termasuk ImagingStudy lewat DICOM Router. Jawaban `HTTP 201` diperlihatkan dari layar aplikasinya sendiri, dan seluruh resource kunjungan dibaca kembali dari SATUSEHAT dan cocok | [Tonton](https://youtu.be/sox_sE-upc4), 20 menit |
+| **iDRG 1** | Gladi DO 25 Kriteria Uji Coba iDRG: koder casemix membawa empat klaim BPJS dari data kunjungan sampai klaim final tanpa membuka E-Klaim, dan layar E-Klaim dibuka di tiap titik untuk membuktikan datanya sampai dan sama. Termasuk kasus yang tidak bisa dikelompokkan dan kelompok INA-CBG yang gagal, yang tidak bisa difinalkan | [Tonton](https://youtu.be/3jiwsPWMp_0), 33 menit |
+| **iDRG 2** | Pelengkap iDRG 1: empat kasus dari panduan *Perhatian Khusus Pengodean iDRG*. PCI pada STEMI, kode lima karakter iDRG yang diganti induknya di INA-CBG, kemoterapi tanpa kode kunjungan kemoterapi yang dibetulkan koder, dan penolakan E-Klaim untuk pasien TB yang belum divalidasi SITB | [Tonton](https://youtu.be/Jf1NbuyKHQ8), 22 menit |
 
 S0 sampai S5 direkam ulang pada 9 dan 10 Desember 2026 dari rilis ini, ditambah satu perbaikan sesudahnya (kolom
 uang pada tagihan dilebarkan). AK1 dan AK2 direkam ulang pada 10 Desember 2026 dari kode yang sama.
@@ -289,6 +292,11 @@ S0 sampai S5, AK1, dan AK2 **tidak membuktikan pengiriman ke Kemenkes**: integra
 Pengirimannya dibuktikan video **SATUSEHAT**, direkam 1 Desember 2026 dengan pengiriman menyala ke sandbox
 Kemenkes: 85 pesan terkirim, tidak satu pun gagal. Video itu rekaman uji coba, bukan pernyataan sertifikasi atau
 registrasi dari Kemenkes.
+
+iDRG 1 dan iDRG 2 direkam pada 15 Desember 2026 dari kode sesudah rilis ini, jadi layar klaimnya bisa berbeda dengan
+paket yang diunduh. E-Klaim berjalan di komputer pengembang, ID Kunjungan diambil dari SATUSEHAT lingkungan uji coba,
+dan klaim tidak dikirim ke Kementerian Kesehatan maupun BPJS. Keduanya rekaman uji coba, bukan pernyataan lulus
+onboarding iDRG dari Kemenkes.
 
 ## Memberi masukan
 
@@ -366,7 +374,7 @@ atau BPJS Kesehatan.
 - **Arsip citra radiologi (PACS).** Arsip dibeli, bukan dibangun. SIMRS mengurus worklist
   dan menerbitkan `ImagingStudy` lewat DICOM Router.
 - **Aplikasi seluler.** Web responsif di tablet sudah cukup untuk visite dokter.
-- **Menggrup INA-CBG sendiri.** Pengelompokan dikerjakan aplikasi E-Klaim milik Kemenkes.
+- **Menggrup iDRG atau INA-CBG sendiri.** Pengelompokan dikerjakan aplikasi E-Klaim milik Kemenkes.
 
 ## Pertanyaan yang sering muncul
 
