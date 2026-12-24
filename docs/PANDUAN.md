@@ -76,7 +76,7 @@ Periksa hasilnya dengan `dotnet --list-runtimes`: harus ada baris
 6. **Isi data contoh** (disarankan): buka **Pengaturan → Rumah sakit & akses → Data contoh**, lalu
    tekan **Isi Data Contoh**. Dalam kira-kira satu menit basis data terisi poliklinik, dokter, jadwal, stok,
    40 pasien karangan, dan satu akun per peran. Layar itu menampilkan daftar akun beserta
-   sandinya.
+   sandinya. **Tiap akun meminta sandi baru saat pertama kali masuk**; catat sandi yang Anda pilih.
 
 Biarkan jendela konsol terbuka selama aplikasi dipakai. Menutupnya menghentikan aplikasi.
 
@@ -89,9 +89,9 @@ aplikasi lalu hanya mengisinya.
 - **Data contoh hanya bisa ditanam sekali, pada basis data yang belum berisi pasien.** Begitu
   ada pasien, tombolnya menolak. Untuk mulai lagi dari awal, ganti nama basis data di
   `ConnectionStrings` (mis. `Database=simrs2`) lalu jalankan ulang.
-- **Akun demo bersandi sama dan sandinya tertulis di layar.** Itu memudahkan berganti peran
-  (dokter, perawat, kasir, apotek, dan seterusnya), dan berarti siapa pun yang bisa menjangkau
-  aplikasi ini bisa masuk. Jangan membukanya ke jaringan yang tidak Anda percayai.
+- **Akun demo bersandi awal sama, tertulis di layar, dan wajib diganti saat pertama masuk.** Sampai
+  sebuah akun (dokter, perawat, kasir, apotek, dan seterusnya) diganti sandinya, siapa pun yang bisa
+  menjangkau aplikasi ini bisa masuk dengannya. Jangan membukanya ke jaringan yang tidak Anda percayai.
 - **Tanpa data contoh, aplikasi mulai dari kosong.** Administrator membuat akun di
   **Pengaturan → Rumah sakit & akses → Pengguna**, dan data dasar (poliklinik, tenaga kesehatan, layanan, tarif,
   obat) di **Master data**. Nama rumah sakit bawaannya *RS Sehat Sentosa*, beralamat
@@ -171,7 +171,9 @@ Ketentuan lengkapnya ada di `LISENSI.txt`.
 ## Memperbarui ke versi baru
 
 1. Bongkar zip baru ke **folder baru** (jangan menimpa yang lama).
-2. Salin `setelan.json` dari folder lama ke folder baru.
+2. Salin `setelan.json` dari folder lama ke folder baru. **Setelan dari Preview 3 atau yang lebih lama
+   perlu ditambah satu baris**, `"AllowInProduction": true` di bagian `Hospital` → `DemoData`
+   (contohnya di `setelan.contoh.json`). Tanpanya tombol **Isi Data Contoh** tidak tersedia.
 3. **Selama masa pratinjau, mulai dari basis data kosong**: ganti nama basis data di
    `ConnectionStrings` (mis. `simrs_preview2`), atau hapus basis data lama. Data pratinjau
    sebelumnya tidak dibawa, dan aplikasi menolak menyala di atas basis data pratinjau lama.
@@ -194,6 +196,6 @@ menyala di atasnya.
 | `Zona waktu sistem operasi … berbeda` | Ubah `TimeZone` di `setelan.json` (lihat di atas) |
 | Tidak bisa masuk, konsol menyebut `Akun administrator awal belum dikonfigurasi` | `InitialAdmin` → `Password` di `setelan.json` masih kosong. Isi, lalu jalankan ulang. Akun hanya dibuat bila belum ada satu pengguna pun |
 | Layar masuk menyebut aplikasi dilayani lewat HTTP | Anda membuka lewat alamat selain `localhost`. Buka `http://localhost:5000`, atau pasang HTTPS |
-| **Pengaturan → Rumah sakit & akses → Data contoh** menyebut penanaman tidak dinyalakan | `Hospital` → `DemoData` → `Enabled` di `setelan.json` bernilai `false` atau terhapus. Jadikan `true`, lalu jalankan ulang |
+| **Pengaturan → Rumah sakit & akses → Data contoh** menyebut penanaman tidak dinyalakan | `Hospital` → `DemoData` → `Enabled` atau `AllowInProduction` di `setelan.json` bernilai `false` atau tidak ada (setelan dari Preview 3 belum memuat yang kedua). Jadikan keduanya `true`, lalu jalankan ulang |
 | Data contoh ditolak karena basis data sudah berisi pasien | Data contoh hanya untuk basis data kosong. Ganti nama basis data di `ConnectionStrings`, lalu jalankan ulang |
 | `address already in use` | Port 5000 dipakai program lain. Ubah `Urls` di `setelan.json`, mis. `http://localhost:5050` |
