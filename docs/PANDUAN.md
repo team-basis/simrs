@@ -138,6 +138,15 @@ membawa kredensial siapa pun.
 Pengiriman selalu berjalan di latar belakang. Pelayanan tidak pernah menunggu Kemenkes, juga
 saat internet putus: kirimannya menyusul sendiri.
 
+## Arsip gambar radiologi (opsional)
+
+Folder `arsip-citra/` di dalam zip memasang **Orthanc**, arsip gambar milik rumah sakit. Dengan arsip itu SIMRS
+memeriksa apakah gambar yang sampai di SATUSEHAT sudah lengkap, dan mengirim ulang yang kurang.
+
+Ia membutuhkan **mesin Linux tersendiri**, SATUSEHAT sandbox, DICOM Router, dan alat radiologi atau simulatornya.
+Jangan memasangnya di komputer sehari-hari, karena skripnya mengubah firewall. Langkahnya di
+`arsip-citra/PANDUAN.md`. Tanpa arsip, radiologi tetap berjalan seperti biasa.
+
 ## Memberi masukan
 
 Tulis di **<https://github.com/team-basis/simrs>**:

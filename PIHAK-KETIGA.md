@@ -50,13 +50,14 @@ Seluruh pustaka di atas dibawa dalam bentuk biner (DLL) tanpa perubahan.
 
 ## 2. Yang Anda pasang sendiri
 
-Tiga hal ini **tidak ikut dalam paket**. Anda memasangnya sendiri dan tunduk pada lisensinya.
+Hal-hal ini **tidak ikut dalam paket**. Anda memasangnya sendiri dan tunduk pada lisensinya.
 
 | Komponen | Lisensi | Sumber |
 |---|---|---|
 | ASP.NET Core Runtime 10 (termasuk Blazor) | MIT | <https://dotnet.microsoft.com/download/dotnet/10.0> |
 | PostgreSQL 16 atau 17 | PostgreSQL License | <https://www.postgresql.org/download/> |
 | Peramban (Chrome, Edge, Firefox) | Menurut penerbitnya | |
+| Orthanc dan plugin DICOMweb serta PostgreSQL-nya (arsip citra, opsional, kontainer terpisah `orthancteam/orthanc`) | GPL-3.0 (inti), AGPL-3.0 (plugin) | <https://www.orthanc-server.com/> |
 
 ## 3. Katalog terminologi yang ditanam
 

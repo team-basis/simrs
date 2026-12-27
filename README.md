@@ -75,7 +75,7 @@ menampilkan layar yang boleh dibuka peran Anda.
 | Bagian | Yang bisa dikerjakan |
 |---|---|
 | **Pelayanan** | **Pendaftaran** (pasien baru, penggabungan berkas ganda, kontrol ulang, rencana rawat inap, SEP BPJS). **Antrean** poliklinik dan papan ruang tunggu. **IGD** (triase, pasien tak dikenal, keputusan dokter). **Rawat inap** (CPPT, papan tempat tidur, obat stok ruangan). **Kamar operasi**, **kamar bersalin**, asuhan kehamilan dan nifas. **Register** TB, HIV, dan penyakit lain. **Rujukan** masuk dan keluar. **Rekam medis**: SOAP, diagnosis ICD-10, alergi, resume medis, adendum, lampiran pindaian, persetujuan tindakan, koding, sertifikat kematian |
-| **Penunjang** | **Laboratorium** (spesimen, nilai rujukan per kelompok umur, nilai kritis, antarmuka alat). **Radiologi** (worklist DICOM, citra dari SATUSEHAT). **Bank darah**. **Gizi** (asuhan gizi terstandar) dan **dapur** (porsi per waktu makan). **Rehabilitasi medik**. **Sterilisasi pusat** dan **binatu** |
+| **Penunjang** | **Laboratorium** (spesimen, nilai rujukan per kelompok umur, nilai kritis, antarmuka alat). **Radiologi** (worklist DICOM, sisi kanan atau kiri, citra dibuka dari arsip rumah sakit atau SATUSEHAT, kelengkapan pengirimannya diperiksa). Dokter diberi tahu bila **hasil dikoreksi**. **Bank darah**. **Gizi** (asuhan gizi terstandar) dan **dapur** (porsi per waktu makan). **Rehabilitasi medik**. **Sterilisasi pusat** dan **binatu** |
 | **Farmasi dan logistik** | **Apotek**: kaji resep, racikan, alat kesehatan, penjualan bebas, stok dilacak per batch dan diambil menurut tanggal kedaluwarsa terdekat, pemeriksa kedua obat high alert, penanda obat mirip (LASA), laporan dan pemusnahan narkotika. **Pengadaan**: permintaan, pesanan, persetujuan berjenjang, utang usaha, retur. **Persediaan**: penerimaan, distribusi ke depo, stok opname, penelusuran batch |
 | **Administrasi** | **Kasir**: tagihan, titipan pasien, titipan penunjang. **Klaim dan piutang**: klaim penjamin, koding iDRG dan INA-CBG, pelunasan, umur piutang. **Kepegawaian**: berkas pegawai, skala gaji, daftar gaji, THR, PPh 21 beserta berkas untuk Coretax |
 | **Keuangan** | **Kas dan bank**: bukti kas, rekening, transfer antar-rekening, rekonsiliasi bank, pinjaman bank. **Buku besar** menurut PSAK: jurnal otomatis dan manual, bagan akun dan aturan posting, cadangan kerugian piutang, aset tetap dan penyusutan, kunci buku. **Remunerasi**: kebijakan jasa pelayanan (bobot tiap peran per layanan, porsi jasa BPJS per lini) dan jasa pelayanan dokter, yang dicatat saat tagihan terbit (BPJS: saat klaim dibayar). **Pajak**: PPN keluaran dan masukan, SPT Masa PPN, PPh 21 masa, PPh 23 dan 4 ayat (2), rekonsiliasi fiskal, pajak tangguhan. **Laporan keuangan**: neraca saldo, neraca, laba rugi per lini layanan, arus kas, perubahan ekuitas, sasaran pendapatan |
@@ -96,11 +96,12 @@ Dua hal berlaku untuk semuanya:
 
 Kolom *Keadaan* menjawab satu pertanyaan: **seberapa jauh integrasinya sudah dibuktikan.**
 
-| Integrasi | Fungsinya | Keadaan (24 Des 2026) |
+| Integrasi | Fungsinya | Keadaan (26 Des 2026) |
 |---|---|---|
 | **SATUSEHAT** (HL7 FHIR R4) | Data master dan data klinis tiap kunjungan, resume medis, tagihan. Di loket pendaftaran, NIK pasien dicek ke MPI SATUSEHAT dan didaftarkan di sana bila belum ada. Di lembar kerja ada juga tombol **SATUSEHAT Rekam Medis (SSRME)**: minta persetujuan pasien, akses darurat IGD, dan pembukaan rekam medis nasional oleh dokter penanggung jawab | **Terbukti di sandbox Kemenkes.** Produksi menunggu registrasi sistem rekam medis ke Kemenkes dan kredensial produksi |
 | **SATUSEHAT Webhook** | Menerima jawaban penjamin (eligibilitas, persetujuan, hasil klaim) | Penerima dan pembuka pesan terenkripsi (HPKE) ada, diuji dengan vektor RFC 9180. **Kiriman sungguhan dari Kemenkes belum pernah terlihat** |
-| **DICOM Router Kemenkes** | Menerbitkan `ImagingStudy` dari citra modalitas. Citranya dibaca kembali dari SATUSEHAT dan dibuka di layar SIMRS, tanpa PACS | **Terbukti di sandbox** dengan router resmi rilis 9 November 2026 (24 Des 2026), memakai citra buatan. Router dipasang terpisah |
+| **DICOM Router Kemenkes** | Menerbitkan `ImagingStudy` dari citra modalitas. Citranya dibaca kembali dari SATUSEHAT dan dibuka di layar SIMRS, tanpa PACS | **Terbukti di sandbox** dengan router resmi rilis 17 Desember 2026 (26 Des 2026), memakai citra buatan. Router dipasang terpisah |
+| **Arsip citra** (Orthanc, opsional) | Menyimpan gambar radiologi di rumah sakit. SIMRS membandingkan isinya dengan SATUSEHAT, mengirim ulang gambar yang kurang, dan membuka gambar bagi dokter dari arsip | **Terbukti di sandbox** bersama router resmi, termasuk saat internet putus dan router kehilangan gambarnya (26 Des 2026). Alatnya tiruan dan citranya buatan, **belum dengan alat radiologi sungguhan**. Butuh mesin Linux tersendiri; pemasangnya ikut di dalam zip |
 | **BPJS VClaim** | Kepesertaan, rujukan, SEP, surat kontrol, rencana kontrol, PRB | Dibangun menurut dokumentasi resmi, alamatnya diadu ke gerbang BPJS, diuji dengan simulator. **Belum dengan kredensial rumah sakit sungguhan** |
 | **BPJS Antrean Online** | Nomor antrean dan waktu tiap tahap pelayanan | Sama dengan VClaim. Sisi masuk (Mobile JKN memanggil rumah sakit) **belum dibuat** |
 | **BPJS Aplicares** | Ketersediaan tempat tidur untuk Mobile JKN | Sama dengan VClaim |
@@ -149,7 +150,7 @@ terpenuhi**.
 
 ## Bagaimana kami membuktikannya
 
-Angka di bawah diukur pada **24 Desember 2026** dan akan basi. Tanggalnya sengaja ditulis. Tangkapan dasbor Kemenkes
+Angka di bawah diukur pada **27 Desember 2026** dan akan basi. Tanggalnya sengaja ditulis. Tangkapan dasbor Kemenkes
 di bawahnya bertanggal sendiri.
 
 | Yang diukur | Hasil | Cara |
@@ -157,7 +158,7 @@ di bawahnya bertanggal sendiri.
 | Langkah interoperabilitas SATUSEHAT yang jadi tugas sistem rumah sakit | **509 dari 527** terbukti diterima gerbang sandbox. 18 belum | Daftar langkah resmi Kemenkes per modul (34 modul), diadu mesin dengan bukti dari gerbang. 61 langkah lain dikerjakan pihak lain |
 | Jenis pesan yang pernah diterima gerbang | 129 | Berkas bukti ditulis mesin dari antrean sesudah rantai dijalankan |
 | Jenis resource di dasbor Monitoring Integrasi SATUSEHAT (sandbox) | **19 dari 19** terisi oleh **satu kunjungan**, rentang 30 Nov sampai 1 Des 2026, diperbarui 1 Des 2026 pukul 08.48 WIB | Dasbor milik Kemenkes di sisi mereka. Pukul 00.14 WIB hari itu seluruh jenisnya masih kosong; sesudah satu kunjungan antenatal dijalankan di aplikasi, semuanya terisi |
-| Tur otomatis | **556 tes** di 51 berkas, 32 di antaranya pemotret layar yang hanya dijalankan bila diminta | Peramban sungguhan yang menekan tombol seperti petugas: tes yang hijau berarti tombolnya benar-benar bekerja |
+| Tur otomatis | **566 tes** di 52 berkas, 32 di antaranya pemotret layar yang hanya dijalankan bila diminta | Peramban sungguhan yang menekan tombol seperti petugas: tes yang hijau berarti tombolnya benar-benar bekerja |
 
 **Di sisi SIMRS**, layar pengiriman per kunjungan menunjukkan apa yang sudah diterima dan apa yang masih
 perlu perhatian:
@@ -243,9 +244,10 @@ Tiap rilis di halaman [Releases](https://github.com/team-basis/simrs/releases) m
 
 | Berkas | Isinya |
 |---|---|
-| `simrs-<versi>.zip` | Aplikasi, peluncur Windows dan Linux, contoh setelan, panduan, lisensi, daftar komponen pihak ketiga |
+| `simrs-<versi>.zip` | Aplikasi, peluncur Windows dan Linux, contoh setelan, panduan, pemasang arsip citra (opsional), lisensi, daftar komponen pihak ketiga |
+| `simrs-<versi>.sbom.cdx.json` | SBOM (CycloneDX): daftar pustaka pihak ketiga di dalam paket, untuk pemindai keamanan. Tidak dibutuhkan untuk memasang |
 | `SHA256SUMS.txt` | Sidik jari berkas untuk memeriksa unduhan Anda |
-| Catatan rilis | Yang berubah, batasan versi itu, dan tautan video skenarionya |
+| Catatan rilis | Yang berubah, hasil pengukuran, dan batasan versi itu |
 
 Periksa unduhan Anda:
 
@@ -255,7 +257,7 @@ Periksa unduhan Anda:
 ```
 ```bash
 # Linux
-sha256sum -c SHA256SUMS.txt
+sha256sum -c --ignore-missing SHA256SUMS.txt
 ```
 
 Versi tertulis di bawah layar masuk dan di `VERSI.txt`. Sebutkan versi itu saat melapor.
@@ -272,6 +274,7 @@ pasien, dari rawat jalan sampai rawat inap, operasi, pulang atas permintaan send
 persalinan.
 **AK1** dan **AK2** memperlihatkan jurnal akuntansi yang lahir dari kegiatan rumah sakit,
 beserta pekerjaan bagian akuntansinya. **SATUSEHAT** memperlihatkan pengiriman ke SATUSEHAT yang menyala.
+**Laboratorium dan radiologi** serta **Arsip citra** memperlihatkan pemeriksaan penunjang yang sampai ke SATUSEHAT.
 **iDRG 1** dan **iDRG 2** memperlihatkan klaim BPJS dari SIMRS ke aplikasi E-Klaim sungguhan, menurut DO 25 Kriteria Uji Coba iDRG.
 
 | Video | Isinya | Tonton |
@@ -285,6 +288,8 @@ beserta pekerjaan bagian akuntansinya. **SATUSEHAT** memperlihatkan pengiriman k
 | **AK1** | Akuntansi: jurnal yang lahir dari kegiatan rumah sakit, dari obat diterima sampai klaim BPJS disetujui dan dibayar, dibuka dengan neraca, laba rugi, dan stok awal bulan | [Tonton](https://youtu.be/3AnKe_rLuC0), 16 menit |
 | **AK2** | Akuntansi: utang pemasok, aset tetap, gaji, jasa dokter, dan penyusutan, ditutup dengan neraca dan laba rugi dua periode serta kartu stok | [Tonton](https://youtu.be/IafFxzJEcSY), 11 menit |
 | **SATUSEHAT** | Uji coba integrasi di sandbox Kemenkes: satu kunjungan antenatal di poli kebidanan, dijalankan enam peran, dari keluhan utama dan keluhan penyerta berkode SNOMED CT sampai penyerahan obat, mengisi ke-19 jenis resource pada Ringkasan Transaksi FHIR, termasuk ImagingStudy lewat DICOM Router. Jawaban `HTTP 201` diperlihatkan dari layar aplikasinya sendiri, dan seluruh resource kunjungan dibaca kembali dari SATUSEHAT dan cocok, ditutup dengan tangkapan dashboard SATUSEHAT hari rekaman | [Tonton](https://youtu.be/G1WxN-Xuo1k), 21 menit |
+| **Laboratorium dan radiologi** | Satu pasien dari permintaan pemeriksaan sampai hasilnya dibaca kembali dari SATUSEHAT sandbox: alergi kontras, satu tabung untuk tiga pemeriksaan, dan USG dengan dua belas citra | [Tonton](https://youtu.be/tloSAbgxpT8), 11 menit |
+| **Arsip citra** | SIMRS, modalitas, Orthanc, dan DICOM Router: tiga pasien radiologi, masing-masing 20 gambar. Yang pertama berjalan normal, yang kedua internetnya putus, dan yang ketiga server penerimanya terganggu lalu router-nya rusak. Ketiganya sampai lengkap tanpa pasien dipotret ulang | [Tonton](https://youtu.be/7flDw61fXqY), 14 menit |
 | **iDRG 1** | Gladi DO 25 Kriteria Uji Coba iDRG: koder casemix membawa empat klaim BPJS dari data kunjungan sampai klaim final tanpa membuka E-Klaim, dan layar E-Klaim dibuka di tiap titik untuk membuktikan datanya sampai dan sama. Termasuk kasus yang tidak bisa dikelompokkan dan kelompok INA-CBG yang gagal, yang tidak bisa difinalkan | [Tonton](https://youtu.be/3jiwsPWMp_0), 33 menit |
 | **iDRG 2** | Pelengkap iDRG 1: empat kasus dari panduan *Perhatian Khusus Pengodean iDRG*. PCI pada STEMI, kode lima karakter iDRG yang diganti induknya di INA-CBG, kemoterapi tanpa kode kunjungan kemoterapi yang dibetulkan koder, dan penolakan E-Klaim untuk pasien TB yang belum divalidasi SITB | [Tonton](https://youtu.be/Jf1NbuyKHQ8), 22 menit |
 
@@ -295,6 +300,10 @@ S0 sampai S5, AK1, dan AK2 **tidak membuktikan pengiriman ke Kemenkes**: integra
 Pengirimannya dibuktikan video **SATUSEHAT**, direkam 18 Desember 2026 dengan pengiriman menyala ke sandbox
 Kemenkes: 26 dari 26 resource kunjungannya dibaca kembali dan cocok, tidak satu pun pengiriman gagal. Video itu rekaman uji coba, bukan pernyataan sertifikasi atau
 registrasi dari Kemenkes.
+
+**Laboratorium dan radiologi** direkam 24 Desember dan **Arsip citra** 26 Desember 2026, keduanya ke sandbox Kemenkes dengan
+DICOM Router resmi, alat radiologi tiruan, dan citra buatan. Gangguan di video Arsip citra dibuat sendiri di komputer uji;
+server SATUSEHAT tidak disentuh.
 
 iDRG 1 dan iDRG 2 direkam pada 15 Desember 2026, sebelum rilis terbaru, jadi layar klaimnya bisa sedikit berbeda dengan
 paket yang diunduh. E-Klaim berjalan di komputer pengembang, ID Kunjungan diambil dari SATUSEHAT lingkungan uji coba,
@@ -374,8 +383,8 @@ atau BPJS Kesehatan.
 
 **Sengaja tidak dibuat**
 
-- **Arsip citra radiologi (PACS).** Arsip dibeli, bukan dibangun. SIMRS mengurus worklist
-  dan menerbitkan `ImagingStudy` lewat DICOM Router.
+- **Arsip citra radiologi (PACS) buatan sendiri.** Arsipnya memakai Orthanc, atau PACS yang sudah ada. SIMRS mengurus
+  worklist, kelengkapan gambarnya, dan menerbitkan `ImagingStudy` lewat DICOM Router.
 - **Aplikasi seluler.** Web responsif di tablet sudah cukup untuk visite dokter.
 - **Menggrup iDRG atau INA-CBG sendiri.** Pengelompokan dikerjakan aplikasi E-Klaim milik Kemenkes.
 
