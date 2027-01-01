@@ -150,15 +150,15 @@ terpenuhi**.
 
 ## Bagaimana kami membuktikannya
 
-Angka di bawah diukur pada **27 Desember 2026** dan akan basi. Tanggalnya sengaja ditulis. Tangkapan dasbor Kemenkes
+Angka di bawah diukur pada **1 Januari 2027** dan akan basi. Tanggalnya sengaja ditulis. Tangkapan dasbor Kemenkes
 di bawahnya bertanggal sendiri.
 
 | Yang diukur | Hasil | Cara |
 |---|---|---|
 | Langkah interoperabilitas SATUSEHAT yang jadi tugas sistem rumah sakit | **509 dari 527** terbukti diterima gerbang sandbox. 18 belum | Daftar langkah resmi Kemenkes per modul (34 modul), diadu mesin dengan bukti dari gerbang. 61 langkah lain dikerjakan pihak lain |
-| Jenis pesan yang pernah diterima gerbang | 129 | Berkas bukti ditulis mesin dari antrean sesudah rantai dijalankan |
+| Jenis pesan yang pernah diterima gerbang | 133 | Berkas bukti ditulis mesin dari antrean sesudah rantai dijalankan |
 | Jenis resource di dasbor Monitoring Integrasi SATUSEHAT (sandbox) | **19 dari 19** terisi oleh **satu kunjungan**, rentang 30 Nov sampai 1 Des 2026, diperbarui 1 Des 2026 pukul 08.48 WIB | Dasbor milik Kemenkes di sisi mereka. Pukul 00.14 WIB hari itu seluruh jenisnya masih kosong; sesudah satu kunjungan antenatal dijalankan di aplikasi, semuanya terisi |
-| Tur otomatis | **566 tes** di 52 berkas, 32 di antaranya pemotret layar yang hanya dijalankan bila diminta | Peramban sungguhan yang menekan tombol seperti petugas: tes yang hijau berarti tombolnya benar-benar bekerja |
+| Tur otomatis | **585 tes** di 55 berkas, 32 di antaranya pemotret layar yang hanya dijalankan bila diminta | Peramban sungguhan yang menekan tombol seperti petugas: tes yang hijau berarti tombolnya benar-benar bekerja |
 
 **Di sisi SIMRS**, layar pengiriman per kunjungan menunjukkan apa yang sudah diterima dan apa yang masih
 perlu perhatian:
@@ -282,7 +282,7 @@ beserta pekerjaan bagian akuntansinya. **SATUSEHAT** memperlihatkan pengiriman k
 | **S0** | Dari paket yang baru diunduh sampai aplikasi siap dipakai | [Tonton](https://youtu.be/wVcS1q4viYw), 8 menit |
 | **S1** | Rawat jalan poli umum dengan dua pasien: pendaftaran, pemeriksaan, penahanan alergi, laboratorium, radiologi, farmasi, kasir | [Tonton](https://youtu.be/_HOl75SaXoM), 18 menit |
 | **S2** | IGD: pasien tak dikenal ditangani tanpa menunggu identitas, obat dari troli, identitas dilengkapi pada berkas yang sama, tagihan lunas | [Tonton](https://youtu.be/eGOlacXyW50), 11 menit |
-| **S3** | IGD ke rawat inap ke operasi ke pulang, dengan obat pulang dari depo farmasi rawat inap, resume medis, dan satu tagihan untuk IGD dan rawat inapnya (satu tagihan itu belum ada di Preview 5, menyusul di rilis berikutnya) | [Tonton](https://youtu.be/ZdFD1HyvLGM), 25 menit |
+| **S3** | IGD ke rawat inap ke operasi ke pulang, dengan obat pulang dari depo farmasi rawat inap, resume medis, dan satu tagihan untuk IGD dan rawat inapnya | [Tonton](https://youtu.be/ZdFD1HyvLGM), 25 menit |
 | **S4** | Rawat inap, pasien pulang atas permintaan sendiri: siapa yang menyatakan tercatat, surat pernyataan tercetak, obat pulang diserahkan, tagihan lunas, pernyataannya masuk antrean SATUSEHAT | [Tonton](https://youtu.be/jaPZ4P2czdA), 10 menit |
 | **S5** | Kehamilan, persalinan, bayi baru lahir, dan nifas: pemeriksaan kehamilan, persalinan di kamar bersalin, bayi berberkas sendiri dan dirawat gabung, perawatan esensial dan skrining hipotiroid, masa nifas, ibu dan bayi pulang bersama | [Tonton](https://youtu.be/34-QVXeYf0E), 15 menit |
 | **AK1** | Akuntansi: jurnal yang lahir dari kegiatan rumah sakit, dari obat diterima sampai klaim BPJS disetujui dan dibayar, dibuka dengan neraca, laba rugi, dan stok awal bulan | [Tonton](https://youtu.be/3AnKe_rLuC0), 16 menit |
